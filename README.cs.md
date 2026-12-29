@@ -63,6 +63,10 @@ Příkaz založí `nastaveni.json` a vypíše jeho cestu. Po změně aplikaci sp
 
 Stejné údaje jako `projekty` může mít projekt ve vlastním souboru `.agent-room.json`; vaše nastavení má přednost.
 
+## Dokumentace
+
+Podrobnější popis, jak co funguje, je ve složce [docs](docs/README.md).
+
 ## Meze
 
 - Formáty záznamů Claude Code a Codexu nejsou veřejné rozhraní a mohou se změnit s každou verzí. Zdroj pak přestane fungovat, dokud se aplikace neupraví.

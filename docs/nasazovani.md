@@ -1,10 +1,7 @@
-# Jak nasazuji: local → git → dev → živý
+# Cesta změny: lokál → git → dev → živý
 
-Popis toho, jak u mě putuje změna od mého počítače na živý web, co dělá automatika a umělá inteligence a kde musí být
-člověk. Je anonymizovaný: bez názvů organizací, webů, serverů a lidí. Agent Rooms k němu nic nepotřebuje, je to jen
-ukázka způsobu práce s AI agenty. Stav k prosinci 2026.
-
-Kontakt: mealtiner@mealtiner.net
+Obecný postup pro práci na webu nebo aplikaci s AI agenty: co dělá automatika a umělá inteligence a kde musí být člověk.
+Není vázaný na konkrétní hosting ani nástroje. Agent Rooms k němu nic nepotřebuje.
 
 ## Jedna věta
 
@@ -81,19 +78,19 @@ Platí **lokál ≥ dev ≥ živý**: po sloučení se lokál vrátí na `main`,
 - Nasazení na dev selže nebo neprojde kontrola zdraví: vrátí se předchozí verze.
 - Chyba na živém webu: návrat na předchozí verzi. Databáze se ze zálohy obnovuje jen po nevratné migraci.
 
-## Co ještě není hotové
+## Jak to zavádět
 
-Popsaná cesta je cíl, který zavádím postupně:
+Nemusí být všechno hned. Rozumné pořadí:
 
-- Automatický dev běží jen u projektů, které jsou v něm zapnuté. Jinde nasadí na dev AI skriptem daného projektu.
-- U živého webu se brána, která sama ověřuje podpis a zálohu, teprve zavádí. Do té doby spouští nasazení člověk skriptem.
-- Stahování dat z živého webu dnes spouští člověk a jde jen na lokál.
-- Některé obsahové úpravy u vybraných webů jdou samostatnou cestou obsahových dávek, bez nové verze aplikace. I ty
-  musí nejdřív projít devem a na živý web je pouští člověk.
+1. chráněná větev `main`, pull requesty a automatické zkoušky;
+2. kontrola tajemství před každým commitem a odesláním;
+3. automatický dev z `main` s kontrolou zdraví a návratem na předchozí verzi;
+4. podepsaný balík, záloha a potvrzení člověkem před živým webem.
+
+Dokud některý krok automatický není, dělá ho AI skriptem (jen po dev) nebo člověk (cokoli na živém webu).
 
 ## Projekty, které nejsou weby
 
-Místní nástroje, agenti a skripty nemají dev ani živý web. Hotovou a ověřenou práci AI sama commitne, sloučí a nasadí.
-Kontrola tajemství platí i tady.
-
-Weby na WordPressu jdou jinak: automaticky se mění jen místní instalace a na živý web změnu přenáší člověk.
+Místní nástroje a skripty nemají dev ani živý web. Hotovou a ověřenou práci může AI sama sloučit; kontrola tajemství
+platí i tady. Kde nejde nasazovat z gitu (typicky redakční systémy spravované přes administraci), mění automatika jen
+místní instalaci a na živý web změnu přenáší člověk.
