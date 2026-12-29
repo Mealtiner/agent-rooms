@@ -65,6 +65,10 @@ This creates `nastaveni.json` and prints its path. Restart the app after a chang
 
 A project can carry the same values as `projekty` in its own `.agent-room.json`; your settings take precedence.
 
+## Documentation
+
+More detail on how things work (in Czech) is in [docs](docs/README.md).
+
 ## Limits
 
 - The record formats of Claude Code and Codex are not a public interface and may change with any release. When that happens, a source stops working until the app is updated.

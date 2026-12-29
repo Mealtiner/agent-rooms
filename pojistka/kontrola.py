@@ -36,6 +36,10 @@ ZAKAZANA_JMENA = re.compile(r'(^|/)(\.env(\..*)?|.*\.(pem|key|p12|pfx)|plocha-(d
 VYJIMKY = set()   # přesné řádky ze soukromého seznamu; platí jen pro zakázané výrazy, ne pro obecná pravidla
 
 
+# zveřejněná kontaktní adresa autora; jiná adresa dál neprojde
+POVOLENE_ADRESY = ('mealtiner@mealtiner.net',)
+
+
 def bez_hacku(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t) if not unicodedata.combining(c)).casefold()
 
@@ -78,7 +82,10 @@ def povolene():
 def zkontroluj_text(kde, text, vyrazy):
     ven = []
     for i, radek in enumerate(text.split('\n'), 1):
-        ven += [f'{kde}:{i}: {n}' for n, v in PRAVIDLA if v.search(radek)]
+        proverit = radek
+        for adresa in POVOLENE_ADRESY:
+            proverit = re.sub(rf'(?<![\w.+-]){re.escape(adresa)}(?![\w-])', '', proverit)
+        ven += [f'{kde}:{i}: {n}' for n, v in PRAVIDLA if v.search(proverit)]
         klic = 'autor' if kde.endswith('(autor a zpráva)') else kde
         if (klic, radek.strip()) in VYJIMKY:
             continue
