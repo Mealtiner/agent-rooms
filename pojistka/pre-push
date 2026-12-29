@@ -1,0 +1,4 @@
+#!/bin/sh
+# Instalace ve veřejném repozitáři:  git config core.hooksPath pojistka
+#                                    git config pojistka.zakazane <soukromý seznam>
+exec /usr/bin/python3 -B "$(git rev-parse --show-toplevel)/pojistka/kontrola.py" --pre-push "$2"

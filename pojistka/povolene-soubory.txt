@@ -1,0 +1,4 @@
+# sha256  soubor: převzaté a binární soubory, které se neprocházejí pravidly
+c6478b33fd0269300ac4f58b65a13129f07c1e0afdbc970f8230e6ef16a0c8c8  agent_rooms/web/three-plocha.js
+4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454  agent_rooms/web/three-LICENSE.txt
+32000acf9ba04236e02349cecf8266363127cf9f45945c208426d8a0a22b83fc  docs/demo.jpg

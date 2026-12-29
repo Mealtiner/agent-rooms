@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+nastaveni.json
+mezipamet/
+plocha-data.js
+plocha-deniky.js
+plocha-obrazky.js
+*.jsonl
+.env
+*.pem
+*.key
+.DS_Store
